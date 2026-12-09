@@ -46,6 +46,16 @@ async function recordFailedLogin(ipAddress: string) {
 
 export async function login(req: Request, res: Response) {
   try {
+    const ipAddress = req.ip;
+
+    if (!ipAddress) {
+      res.status(400).json({
+        success: false,
+        message: 'Alamat IP tidak dapat dikenali',
+      });
+      return;
+    }
+
     const { username, password } = req.body;
 
     const adminUsername = process.env.ADMIN_USERNAME;
@@ -71,8 +81,7 @@ export async function login(req: Request, res: Response) {
     }
 
     if (!passwordValid) {
-      await recordFailedLogin(req.ip);
-
+      await recordFailedLogin(ipAddress);
       res.status(401).json({
         success: false,
         message: 'Username atau password salah',
@@ -83,8 +92,7 @@ export async function login(req: Request, res: Response) {
     // Hapus catatan kegagalan setelah login berhasil.
     await sql`
       DELETE FROM login_attempts
-      WHERE ip_address = ${req.ip}
-    `;
+      WHERE ip_address = ${ipAddress}    `;
 
     const token = await new SignJWT({
       role: 'admin',
