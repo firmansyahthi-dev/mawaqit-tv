@@ -1,0 +1,29 @@
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# SQLite database and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Logs
+*.log
+npm-debug.log*
