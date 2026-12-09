@@ -33,7 +33,21 @@ const authMiddleware: RequestHandler = async (req, res, next) => {
   }
 
   try {
-    await jwtVerify(token, new TextEncoder().encode(jwtSecret));
+    const { payload } = await jwtVerify(
+      token,
+      new TextEncoder().encode(jwtSecret),
+      {
+        algorithms: ['HS256'],
+      }
+    );
+
+    if (payload.role !== 'admin') {
+      res.status(403).json({
+        success: false,
+        message: 'Anda tidak memiliki hak akses',
+      });
+      return;
+    }
 
     next();
   } catch {

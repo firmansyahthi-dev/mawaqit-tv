@@ -9,8 +9,20 @@ import authRoutes from './routes/authRoutes.js';
 const app = express();
 
 app.set('trust proxy', 1);
-app.use(cors());
+
+const allowedOrigins = [
+  'https://mawaqit-tv-frontend.vercel.app',
+  'http://localhost:5173',
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
+
 app.use(express.json());
+
 app.use('/api/auth', authRoutes);
 app.use('/api/tenants', tenantRoutes);
 app.use('/api/display', displayRoutes);
@@ -34,5 +46,5 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log('MASJID DISPLAY SYSTEM API');
   console.log('--------------------------------');
   console.log(`Server running on port ${PORT}`);
-  console.log(`Health: /api/health`);
+  console.log('Health: /api/health');
 });
